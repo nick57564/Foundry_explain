@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-103 functiezoeker</title>
+<meta name="claude:search" content="Studie-app voor het examen AI-103 (Azure AI App and Agent Developer). Links staan 65 oefenvragen; per vraag zie je het antwoord en één knop die een browser opent waarin een gids de stappen in de Azure- en Foundry-portal voordoet.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#e8ebf5);--mut:light-dark(#4a5068,#9aa3bd);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf3,#26304d);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--co);color:#fff;padding:16px max(4vw,16px)}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+header h1{font-size:clamp(26px,4vw,36px)}
+main{max-width:1240px;margin:auto;padding:16px max(4vw,16px);display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 120px)}
+@media(max-width:820px){ul{max-height:300px}}
+li button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+li button:hover{background:var(--zone)}
+li button[aria-current=true]{background:var(--zone);box-shadow:inset 4px 0 0 var(--co2)}
+li button:focus-visible{outline:3px solid var(--co2);outline-offset:-3px}
+.nr{width:26px;flex:none;font-weight:600;color:var(--mut)}
+#det{background:var(--zone);border-radius:12px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:18px;align-self:start}
+#det .nrt{color:var(--mut);font-size:14px}
+#det h2{font-size:clamp(26px,3.4vw,38px)}
+#det p{margin:0;font-size:17px;max-width:70ch}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 26px;border-radius:10px;background:var(--co);color:#fff;font-size:18px;font-weight:500;text-decoration:none;align-self:flex-start}
+.go:focus-visible{outline:3px solid var(--co2);outline-offset:3px}
+.note{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>AI-103 functiezoeker</h1></header>
+<main>
+<ul id="lijst" aria-label="Vragen"></ul>
+<section id="det" aria-live="polite"></section>
+</main>
+<script>
+const D=[
+[1,"E","Document Intelligence: Markdown-uitvoer van Layout","Geef output_content_format=ContentFormat.MARKDOWN mee (REST: outputContentFormat=markdown). Tabellen komen terug als HTML-tabel in de Markdown.","Code|Parameter in de analyze-aanvraag van prebuilt-layout","Document Intelligence layout outputContentFormat markdown"],
+[2,"T","Custom Speech: wat als het model verloopt","Een realtime custom endpoint valt terug op het nieuwste basismodel van dezelfde taal. Batch-transcriptie met een verlopen model geeft een 4xx-fout.","Foundry|Fine-tuning > AI Service fine-tuning > kies model > Deploy models > kolom Expiration","custom speech model expiration endpoint lifecycle"],
+[3,"T","Sentiment analysis en opinion mining","Sentiment Analysis + Opinion Mining. Opinion mining is een optie binnen sentiment analysis en koppelt sentiment aan aspecten (bijv. 'batterij'), met scores van 0 tot 1.","Code|Sentiment-aanvraag met de optie opinionMining: true","sentiment analysis opinion mining aspect-based"],
+[4,"P","Tracing van agents vanuit je eigen app","OpenTelemetry (verzamelt traces in je Python-code) + Application Insights (slaat ze op en toont ze).","Foundry|Build > Agents > Traces > Connect (Application Insights koppelen)","trace agent setup Application Insights OpenTelemetry"],
+[5,"G","Temperature en reasoning effort","temperature=0 voor stabiele formulering en effort \"high\" voor de beste redenering.","Code|Parameters in client.messages.create (Claude-model in Foundry)","Claude models Foundry effort temperature"],
+[6,"G","Bescherming tegen prompt injection (case)","Prompt Shields: herkent directe (gebruiker) en indirecte (document) injectie. Groundedness detection en RBAC houden geen injectie tegen.","Foundry|Build > Guardrails > Create Guardrail > risico's user prompt attack en indirect attacks","Prompt Shields direct indirect attacks guardrails"],
+[7,"T","Translator: NMT of LLM-vertaling","NMT (snel, goedkoop) voor realtime chat; LLM-vertaling voor marketingteksten met toon en stijl.","Code|Translator text translation API (preview: LLM-vertaling)","Translator LLM translation preview NMT"],
+[8,"G","Prompt Shields: actie en Spotlighting","Actie block (annotate markeert alleen). Spotlighting codeert documenttekst (base-64) zodat het model die minder vertrouwt dan de systeeminstructies.","Foundry|Build > Guardrails > control voor document-aanvallen. REST: documents.spotlighting_enabled: true","Prompt Shields spotlighting document attacks"],
+[9,"V","Beeldmoderatie met Content Safety","Moderatie van geüploade afbeeldingen, met per categorie een drempel voor de ernst.","Code|Content Safety: POST /contentsafety/image:analyze","Content Safety analyze image harm categories severity"],
+[10,"E","Content Understanding: de juiste analyzer","prebuilt-layout voor tekst en layout-elementen.","Studio|Content Understanding Studio (contentunderstanding.ai.azure.com) > analyzers","Content Understanding prebuilt analyzers prebuilt-layout"],
+[11,"E","AI Search: invoer voor de OCR-skill","Stel op de indexer imageAction=generateNormalizedImages in; dat vult normalized_images voor de OCR-skill.","Azure|AI Search > Indexers > indexer > JSON: parameters.configuration.imageAction","AI Search generateNormalizedImages OCR skill"],
+[12,"P","429-fouten bij quota","Retry met exponential backoff en jitter.","Code|Retry-logica in je client. Quota zie je bij je deployment in Foundry","Azure OpenAI quotas limits best practices 429 retry"],
+[13,"G","Responses API zonder API-key","DefaultAzureCredential() (pakt de managed identity) en responses.create() voor een nieuwe prompt.","Code|AIProjectClient(credential=DefaultAzureCredential()) > get_openai_client() > responses.create","Responses API Python Entra ID DefaultAzureCredential"],
+[14,"G","Model router","Laat een model router de prompts verdelen over modellen, op basis van hoeveel redenering nodig is.","Foundry|Discover > Models > model-router > Deploy","model router deploy Foundry"],
+[15,"G","De juiste agent-tool kiezen","Bing grounding voor actuele info, File Search voor geüploade bestanden, Code Interpreter voor berekeningen.","Foundry|Build > Agents > kies agent > Tools","Foundry agent tool catalog file search code interpreter Bing"],
+[16,"G","Workflow of losse agent","Een workflow: vaste stappen met voorwaarden (alleen een ticket maken als de triage daarom vraagt).","Foundry|Build > Agents > Create new workflow. Let op: Learn meldt dat de visuele workflow-designer per 1 december 2026 is gestopt","Foundry agent workflows"],
+[17,"G","Protected material detection tegen injectie?","Tutorials Dojo geeft 'Ja', maar dat lijkt niet te kloppen: protected material detection zoekt auteursrechtelijk beschermde tekst of code, geen verborgen instructies. Daarvoor zijn Prompt Shields. Op het examen: Nee.","Foundry|Build > Guardrails > risico's Protected material vs. Prompt Shields","protected material detection guardrails"],
+[18,"G","Retrieval plus een agent die acties uitvoert","Azure AI Search voor retrieval. Tutorials Dojo noemt de Assistants API voor de agent, maar die is volgens Learn uitgefaseerd: de opvolger is de Foundry Agent Service.","Foundry|Build > Agents (Foundry Agent Service)","Assistants API retired migrate Foundry Agent Service"],
+[19,"G","OpenAPI-tool stuurt de API-key niet mee","Koppel de OpenAPI-tool aan een project-connection waarin de key staat, zodat die automatisch wordt meegestuurd.","Foundry|Manage > Project details > Connected resources > Add connection > API key / Custom keys","OpenAPI tool agent connection API key"],
+[20,"P","Monitoring: beschikbaarheid, 429 en fouten","Metrics Model Availability Rate + Provisioned Utilization (100% of meer geeft 429); logcategorie Trace.","Azure|Foundry-resource > Monitoring > Metrics én Diagnostic settings (Audit / RequestResponse / Trace)","monitor Foundry models metrics diagnostic settings"],
+[21,"V","Alt-tekst voor afbeeldingen","Een korte alt-tekst laten maken op basis van de beeldinhoud (image captioning).","Code|Azure Vision Image Analysis 4.0: caption","Azure Vision alt text image captions"],
+[22,"P","Welk signaal meet wat","Bijv. groundedness: worden beweringen gedragen door de bron? Koppel elk probleem aan de juiste evaluator.","Foundry|Evaluation > Create","Foundry observability evaluators groundedness"],
+[23,"G","Ophalen uit bedrijfsdata (RAG)","Azure AI Search.","Foundry|Manage > Project details > Connected resources > Add connection > Foundry IQ","Azure AI Search retrieval augmented generation"],
+[24,"G","Verborgen instructies in geëxtraheerde tekst","Prompt Shields voor documenten.","Foundry|Build > Guardrails > control voor document-aanvallen","Prompt Shields documents indirect attack"],
+[25,"G","Helpt een hogere max_tokens?","Nee. Een langer antwoord maakt het nog niet volledig.","Concept|-","RAG evaluators response completeness"],
+[26,"G","Evaluatie op volledigheid en blokkeren","Ja. Een evaluatiestap die scoort op volledigheid en te lage scores tegenhoudt, voldoet aan de eis.","Foundry|Evaluation > Create (evaluator: response completeness)","response completeness evaluator Foundry"],
+[27,"G","Betere zoekresultaten voor grounding","Hybride zoeken (keyword + vector) en daarna semantic ranking om opnieuw te rangschikken.","Azure|AI Search > Settings > Semantic ranker; in de query queryType=semantic","hybrid search semantic ranking Azure AI Search"],
+[28,"G","Power Fx in een workflow","Not(IsBlank(Local.DepartmentChoice)) en {Upper(Local.DepartmentChoice)}. Gebruik altijd het voorvoegsel Local.","Foundry|Workflow > node > velden zoals Condition en Message to send","Foundry workflow Power Fx Local variable"],
+[29,"G","OpenAPI-spec: API-key meesturen","Een apiKey security scheme in de sectie securitySchemes.","Code|OpenAPI-spec > components > securitySchemes","OpenAPI tool securitySchemes apiKey Foundry agent"],
+[30,"G","Reflectiestap na generatie","Ja. Controleren of de verplichte clausules erin staan en zo niet opnieuw genereren, voldoet aan de eis.","Code|Stap in je eigen app na de generatie","custom evaluators reflection"],
+[31,"G","Prompt shield op documentinvoer","Ja. Dat vangt verborgen instructies in documenten af.","Foundry|Build > Guardrails > control voor document-aanvallen","Prompt Shields document attacks"],
+[32,"G","Agent bij zijn onderwerp houden","Leg de rol en grenzen van de agent vast in het systeembericht.","Foundry|Build > Agents > kies agent > Instructions","system message design Azure OpenAI"],
+[33,"E","Content Understanding: betrouwbaarheid per veld","Zet estimateFieldSourceAndConfidence=true in de analyzer-configuratie; lage scores stuur je naar een mens.","Studio|Content Understanding Studio > analyzer > configuratie (of analyzer-JSON)","Content Understanding estimateFieldSourceAndConfidence"],
+[34,"E","OCR en layout voor RAG","Document Intelligence Layout, met de uitvoer als Markdown.","Code|prebuilt-layout met Markdown-uitvoer","Document Intelligence RAG layout markdown chunking"],
+[35,"G","Helpt een hogere temperature?","Nee. Dat maakt antwoorden alleen willekeuriger.","Concept|-","temperature prompt engineering"],
+[36,"E","Velden extraheren zonder eigen model","Azure Content Understanding.","Studio|Content Understanding Studio","Content Understanding overview field extraction"],
+[37,"T","Custom Speech: project in REST","De project-property moet verwijzen naar het ID van het custom speech project.","Code|Speech to text REST: transcriptions create > property project","custom speech create project REST transcription"],
+[38,"G","LLM of SLM","LLM: nodig voor complexe vragen en uitgebreide uitleg.","Foundry|Discover > Models","Foundry models overview LLM"],
+[39,"G","Snel en goedkoop model","Een small language model (SLM), zoals Phi-4.","Foundry|Discover > Models > Phi","Phi small language model Foundry"],
+[40,"G","Agentic retrieval","Agentic RAG: het model plant subvragen en AI Search voert ze parallel uit.","Azure|AI Search > knowledge bases / agentic retrieval (Foundry IQ)","agentic retrieval Azure AI Search"],
+[41,"G","Agent dwingen de MCP-tool te gebruiken","tool_choice={\"type\": \"mcp\"}.","Code|Run-aanroep: parameter tool_choice","tool_choice MCP Foundry agent"],
+[42,"G","Agent dwingen een tool te gebruiken","\"tool_choice\": \"required\". Met auto beslist het model, met none gebruikt het geen tools.","Code|Run-payload: tool_choice","tool_choice required Foundry agent tool best practice"],
+[43,"G","Kwaliteit van RAG-antwoorden meten","Een RAG-evaluator (relevance, groundedness, completeness).","Foundry|Evaluation > Create","RAG evaluators Foundry"],
+[44,"G","Altijd eerst ophalen + veilige auth","tool_choice: required, en de tool laten inloggen met een eigen agent-identity.","Code|tool_choice + agent identity (Entra)","agent identity Foundry tool authentication"],
+[45,"V","Deel van een afbeelding bewerken","De Image Edit API met de originele afbeelding en een PNG-masker, waarbij transparante pixels aangeven wat mag veranderen.","Code|images.edit (image + mask)","image edit mask gpt-image Azure OpenAI"],
+[46,"P","RBAC: alleen inferentie","Cognitive Services OpenAI User.","Azure|Resource > Access control (IAM) > Add role assignment","Cognitive Services OpenAI User role RBAC"],
+[47,"E","Chunks met structuur en paginanummer","Documenten opnieuw inlezen met advanced data parsing aan (Document Layout-skill).","Azure|AI Search > Import data (wizard) > Document Layout-skill","Document Intelligence layout skill AI Search semantic chunking"],
+[48,"G","Zoeken in PDF's (case)","Azure AI Search.","Foundry|Manage > Connected resources > Foundry IQ","Azure AI Search Foundry agent tool"],
+[49,"G","Zijn antwoorden onderbouwd door de bronnen?","Groundedness-metrics.","Foundry|Evaluation > Create > groundedness","groundedness evaluator"],
+[50,"G","Na generatie, voor het eindantwoord","Opnieuw genereren als het antwoord niet aan de evaluatiecriteria voldoet.","Code|Stap in je eigen app","response completeness evaluator azure-ai-evaluation"],
+[51,"P","AI Search zonder API-keys","Voeg een AI Search-connection toe aan het project met Entra ID-authenticatie en laat de apps die connection gebruiken.","Foundry|Manage > Project details > Connected resources > Add connection > Foundry IQ > Authentication: Microsoft Entra ID","connections add Foundry AI Search Entra ID keyless"],
+[52,"V","Product moet herkenbaar blijven","Gebruik high input fidelity in de beeldaanvraag.","Code|input_fidelity=\"high\"","gpt-image input fidelity high"],
+[53,"G","Eén AI Search voor alle agents","Maak één connection op projectniveau en verwijs daar vanuit elke agent naar.","Foundry|Manage > Project details > Connected resources > Add connection","Foundry project connection AI Search agents"],
+[54,"T","Transcriptie binnen seconden","Realtime speech to text (batch is voor achteraf).","Code|Speech SDK: realtime recognition","real-time speech to text"],
+[55,"P","Kosten stijgen: waar komt het door?","Token usage (invoer, uitvoer, tools).","Foundry|Build > Agents > kies agent > Monitor","agent monitoring dashboard token usage"],
+[56,"E","Markdown uit documenten voor agents","Eerst een Content Understanding-analyzer instellen.","Studio|Content Understanding Studio > analyzer","Content Understanding markdown document analyzer"],
+[57,"V","Helpt beeldmoderatie tegen verborgen instructies?","Nee. Moderatie zoekt schadelijke inhoud, geen injectie. Daarvoor zijn Prompt Shields.","Concept|-","Content Safety image moderation"],
+[58,"E","Skills voor chunks en vectoren","Text Split + Azure OpenAI Embedding.","Azure|AI Search > Import and vectorize data (wizard) of Skillsets","integrated vectorization text split embedding skill"],
+[59,"T","Spraakagent met turn detection","Realtime speech to text voor de stem van de gebruiker en text to speech voor de agent (Voice Live).","Code|Voice Live API: turn detection-instellingen","Voice Live turn detection"],
+[60,"T","Gemengde talen vertalen","Splits het transcript eerst in stukken met één taal per stuk.","Code|Voorbewerking vóór Translator","Translator known issues mixed language"],
+[61,"T","Medische termen in een spraakagent","Spraak als modaliteit, met herkenning die is aangepast op het domein (custom speech).","Code|Voice Live met custom speech","Voice Live custom speech"],
+[62,"G","Guardrail met beelden via een blob-URL","Alle vier controlepunten met de actie block. Content Safety krijgt een system-assigned managed identity met Storage Blob Data Contributor (Reader is niet geldig).","Foundry+Azure|Build > Guardrails > Create Guardrail · Azure: Content Safety > Identity > System assigned: On · Storage > Access control (IAM)","guardrails intervention points tool call tool response"],
+[63,"G","Prompt shield alleen op gebruikersprompts","Nee. De aanval komt via het document, dus je moet ook documentaanvallen controleren.","Foundry|Build > Guardrails","Prompt Shields user prompt attacks"],
+[64,"G","AI Search koppelen aan een agent, met citaties","Maak een project-connection naar AI Search en voeg aan de agent de Azure AI Search-tool toe.","Foundry|Manage > Connected resources > Foundry IQ, daarna de tool bij de agent","Azure AI Search tool Foundry agent citations"],
+[65,"E","Diagrammen, tabellen en structuur (case)","Azure Content Understanding.","Studio|Content Understanding Studio","Content Understanding document overview"]
+];
+
+{
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=1;
+try{cur=+(JSON.parse(localStorage.getItem("ai103")||"{}").cur)||1}catch(e){}
+const $=id=>document.getElementById(id);
+function draw(){
+  $("lijst").innerHTML=D.map(([n,,t])=>`<li><button type="button" data-n="${n}" aria-current="${n==cur}"><span class="nr">${n}</span><span>${esc(t)}</span></button></li>`).join('');
+  const [n,,t,a]=D.find(r=>r[0]==cur)||D[0];
+  $("det").innerHTML=`<span class="nrt">Vraag ${n} van 65</span><h2>${esc(t)}</h2><p>${esc(a)}</p>
+  <a class="go" href="http://127.0.0.1:8765/start?n=${n}" target="_blank" rel="noopener">Laat zien in de browser</a>
+  <span class="note">Werkt als de gids op je pc draait: dubbelklik één keer op Start gids.bat in de map AI-103 functiezoeker\\gids.</span>`;
+}
+$("lijst").addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;cur=+b.dataset.n;try{localStorage.setItem("ai103",JSON.stringify({cur}))}catch(err){}draw();if(innerWidth<820)$("det").scrollIntoView({block:"start"})});
+draw();
+}
+</script>
+</body>
+</html>

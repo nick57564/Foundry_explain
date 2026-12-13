@@ -1,0 +1,1416 @@
+{
+ "B": {
+  "F": [
+   "Ga naar https://ai.azure.com en log in.",
+   "Zet bovenaan de schakelaar **New Foundry** aan.",
+   "Kies je project."
+  ],
+  "AZ": [
+   "Ga naar https://portal.azure.com."
+  ],
+  "GR": [
+   "@F",
+   "Klik rechtsboven op **Build** en links op **Guardrails**.",
+   "Klik rechtsboven op **Create Guardrail**.",
+   "Stap 1 **Add controls**: kies het risico, de controlepunten (**User input**, **Tool call**, **Tool response**, **Output**) en de actie. Klik **Add control**.",
+   "Stap 2: klik **Add agents** of **Add models** en kies wat beschermd moet worden.",
+   "Stap 3 **Review**: geef een naam en klik **Create**.",
+   "Testen: kies de guardrail in de lijst en klik **Try in Playground**."
+  ],
+  "CON": [
+   "@F",
+   "Klik rechtsboven op **Manage** en links op **Project details**.",
+   "Open het tabblad **Connected resources** en klik **Add connection**.",
+   "Kies het type: **Foundry IQ** voor Azure AI Search, of **API key** / **Custom keys** voor een eigen API.",
+   "Kies bij **Authentication** het type (zonder sleutels: **Microsoft Entra ID**) en klik **Add connection**."
+  ],
+  "EV": [
+   "@F",
+   "Klik links op **Evaluation** en dan op **Create**.",
+   "Kies wat je test: **Agent**, **Model**, **Dataset** of **Traces**.",
+   "Kies je testdata en koppel de velden (field mapping).",
+   "Kies bij **Testing criteria** de evaluators, bijvoorbeeld **Groundedness**, **Relevance** of **Response completeness**.",
+   "Geef een naam en klik **Submit**. De uitkomst zie je links onder **Evaluation**."
+  ],
+  "AG": [
+   "@F",
+   "Klik rechtsboven op **Build** en links op **Agents**.",
+   "Kies je agent."
+  ],
+  "MR": [
+   "@F",
+   "Klik rechtsboven op **Discover** en links op **Models**.",
+   "Zoek **model-router** en klik **Deploy**.",
+   "Kies **Default settings** en klik **Deploy**.",
+   "De deployment staat daarna onder **Build** > **Models**. Op het tabblad **Monitor** zie je welk model elke vraag kreeg."
+  ],
+  "MOD": [
+   "@F",
+   "Klik rechtsboven op **Discover** en links op **Models**.",
+   "Zoek het model en klik **Deploy**.",
+   "De deployment staat daarna onder **Build** > **Models**; daar test je hem in de playground."
+  ],
+  "IAM": [
+   "@AZ",
+   "Open de resource (typ de naam in de zoekbalk bovenaan).",
+   "Klik links op **Access control (IAM)** > **Add** > **Add role assignment**.",
+   "Kies de rol en klik **Next**.",
+   "Kies bij **Members** de gebruiker of de managed identity en klik **Review + assign**."
+  ],
+  "DI": [
+   "@AZ",
+   "Klik op **Create a resource**.",
+   "Zoek op **Document Intelligence** en klik op **Create**.",
+   "Vul in: Subscription, Resource group, Region, Name en Pricing tier (gratis: **F0**).",
+   "Klik op **Review + create** en daarna op **Create**.",
+   "Open de resource: endpoint en sleutels staan links onder **Keys and Endpoint**."
+  ],
+  "DIS": [
+   "Ga naar https://documentintelligence.ai.azure.com/studio.",
+   "Kies **Layout**.",
+   "Kies je subscription en je Document Intelligence-resource.",
+   "Upload een PDF.",
+   "Zet bij **Analyze options** de **Output format style** op **Markdown**.",
+   "Klik **Run analysis**.",
+   "Rechts zie je drie tabbladen: **Content** (de Markdown: koppen als #, tabellen als HTML), **Result** (de ruwe JSON) en **Code**.",
+   "Open het tabblad **Code**: daar zie je de voorbeeldcode van deze aanroep. Zo zie je hoe de knop in de Studio in de code terugkomt."
+  ],
+  "SR": [
+   "@AZ",
+   "Klik op **Create a resource**, zoek op **Azure AI Search** en klik **Create**.",
+   "Vul Subscription, Resource group, Name, Location en Pricing tier in en klik **Review + create** > **Create**.",
+   "Open de search service."
+  ],
+  "CU": [
+   "Ga naar https://contentunderstanding.ai.azure.com (Content Understanding Studio).",
+   "Log in en kies je Foundry-resource.",
+   "Kies een prebuilt analyzer of maak een eigen analyzer.",
+   "Upload een voorbeelddocument en bekijk het resultaat.",
+   "Let op: Learn geeft voor de Studio geen exact klikpad, dus de knoppen kunnen iets anders heten."
+  ],
+  "CS": [
+   "@AZ",
+   "Klik op **Create a resource**, zoek op **Content Safety** en klik **Create**.",
+   "Vul de velden in en klik **Review + create** > **Create**.",
+   "Uitproberen zonder code: ga naar https://contentsafety.cognitive.azure.com en kies **Moderate image content**."
+  ],
+  "SP": [
+   "@F",
+   "Klik links op **Fine-tuning** en kies **AI Service fine-tuning**.",
+   "Klik in de kolom **Model name** op je custom speech model."
+  ],
+  "MET": [
+   "@AZ",
+   "Open je Foundry-resource (typ de naam in de zoekbalk bovenaan).",
+   "Klik links onder **Monitoring** op **Metrics**.",
+   "Kies bij **Metric** bijvoorbeeld **Model Availability Rate** of **Provisioned Utilization**.",
+   "Klik links onder **Monitoring** op **Diagnostic settings** > **Add diagnostic setting**.",
+   "Vink een logcategorie aan: **Audit** (beheer), **RequestResponse** (elke aanvraag) of **Trace** (debuggen). Vink onder Metrics **AllMetrics** aan.",
+   "Kies **Send to Log Analytics workspace** en klik **Save**."
+  ]
+ },
+ "questions": [
+  {
+   "n": 1,
+   "d": "E",
+   "t": "Document Intelligence: Markdown-uitvoer van Layout",
+   "a": "Geef output_content_format=ContentFormat.MARKDOWN mee (REST: outputContentFormat=markdown). Tabellen komen terug als HTML-tabel in de Markdown.",
+   "w": "Code|Parameter in de analyze-aanvraag van prebuilt-layout",
+   "s": "Document Intelligence layout outputContentFormat markdown",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/markdown-elements?view=doc-intel-4.0.0",
+    "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0&tabs=rest%2Csample-code",
+    "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0"
+   ],
+   "steps": [
+    "@DI",
+    "Kopieer op de pagina **Keys and Endpoint** de **Endpoint** en **KEY 1** naar Kladblok. Die heb je straks nodig.",
+    "Installeer Python als je dat nog niet hebt: https://www.python.org/downloads/ (vink tijdens de installatie **Add python.exe to PATH** aan).",
+    "Open **PowerShell** en maak een map voor de oefening:",
+    {
+     "c": "mkdir C:\\di-test\ncd C:\\di-test"
+    },
+    "Installeer de Document Intelligence-bibliotheek:",
+    {
+     "c": "pip install azure-ai-documentintelligence"
+    },
+    "Open Kladblok of VS Code en maak in C:\\di-test een bestand **analyze.py** met deze code:",
+    {
+     "c": "from azure.ai.documentintelligence import DocumentIntelligenceClient\nfrom azure.ai.documentintelligence.models import AnalyzeDocumentRequest\nfrom azure.core.credentials import AzureKeyCredential\ntry:\n    from azure.ai.documentintelligence.models import DocumentContentFormat as ContentFormat\nexcept ImportError:\n    from azure.ai.documentintelligence.models import ContentFormat\n\nendpoint = \"PLAK HIER JE ENDPOINT\"\nkey = \"PLAK HIER JE KEY 1\"\nurl = \"https://raw.githubusercontent.com/Azure-Samples/cognitive-services-REST-api-samples/master/curl/form-recognizer/sample-layout.pdf\"\n\nclient = DocumentIntelligenceClient(endpoint, AzureKeyCredential(key))\npoller = client.begin_analyze_document(\n    \"prebuilt-layout\",\n    AnalyzeDocumentRequest(url_source=url),\n    output_content_format=ContentFormat.MARKDOWN,\n)\nprint(poller.result().content)",
+     "h": "output_content_format"
+    },
+    "!**Hier vul je het antwoord in**: in de aanroep **begin_analyze_document** van de Layout API (prebuilt-layout) zet je de regel **output_content_format=ContentFormat.MARKDOWN**. Dat is letterlijk het examenantwoord.",
+    "Vervang **PLAK HIER JE ENDPOINT** en **PLAK HIER JE KEY 1** door de waarden uit Kladblok en sla het bestand op.",
+    "Draai het script in PowerShell:",
+    {
+     "c": "python analyze.py"
+    },
+    "Bekijk de uitvoer: koppen beginnen met **#** en tabellen staan als **<table>**. De structuur is bewaard gebleven.",
+    "Proef ter controle: zet een # voor de regel output_content_format, sla op en draai opnieuw. Nu krijg je platte tekst zonder koppen en tabellen. Daarmee zie je zelf waarom het antwoord klopt.",
+    "Wil je het zonder code zien? Ga naar https://documentintelligence.ai.azure.com/studio > **Layout** > **Analyze options** > **Output format style: Markdown** > **Run analysis** > tabblad **Code**. Dat is dezelfde instelling.",
+    "Waarom de andere opties fout zijn: een eigen model trainen en een Custom Web API skill kosten veel extra werk, en **content=markdown** bestaat niet als parameter."
+   ]
+  },
+  {
+   "n": 2,
+   "d": "T",
+   "t": "Custom Speech: wat als het model verloopt",
+   "a": "Een realtime custom endpoint valt terug op het nieuwste basismodel van dezelfde taal. Batch-transcriptie met een verlopen model geeft een 4xx-fout.",
+   "w": "Foundry|Fine-tuning > AI Service fine-tuning > kies model > Deploy models > kolom Expiration",
+   "s": "custom speech model expiration endpoint lifecycle",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-custom-speech-model-and-endpoint-lifecycle?pivots=ai-foundry-portal",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/custom-speech-overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text"
+   ],
+   "steps": [
+    "@SP",
+    "!Open **Deploy models**: de vervaldatum staat in de kolom **Expiration**.",
+    "Na die datum valt het realtime endpoint terug op het basismodel van dezelfde taal. Train op tijd een nieuw model en zet dat op het bestaande endpoint."
+   ]
+  },
+  {
+   "n": 3,
+   "d": "T",
+   "t": "Sentiment analysis en opinion mining",
+   "a": "Sentiment Analysis + Opinion Mining. Opinion mining is een optie binnen sentiment analysis en koppelt sentiment aan aspecten (bijv. 'batterij'), met scores van 0 tot 1.",
+   "w": "Code|Sentiment-aanvraag met de optie opinionMining: true",
+   "s": "sentiment analysis opinion mining aspect-based",
+   "fout": true,
+   "refs": [],
+   "steps": [
+    "@AZ",
+    "Klik op **Create a resource**, zoek op **Language service** en maak hem aan.",
+    "Open de resource en noteer endpoint en sleutel onder **Keys and Endpoint**.",
+    {
+     "c": "pip install azure-ai-textanalytics"
+    },
+    "Vraag sentiment op én zet opinion mining aan:",
+    {
+     "c": "result = client.analyze_sentiment(docs, show_opinion_mining=True)\nfor zin in result[0].sentences:\n    print(zin.sentiment, zin.confidence_scores)\n    for m in zin.mined_opinions:\n        print(m.target.text, [a.text for a in m.assessments])",
+     "h": "show_opinion_mining"
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. Sentiment Analysis + Opinion Mining. Opinion mining is een optie binnen sentiment analysis en koppelt sentiment aan aspecten (bijv. 'batterij'), met scores van 0 tot 1.",
+    "Let op: Learn meldt dat sentiment analysis op 31 maart 2029 uit Azure Language verdwijnt."
+   ]
+  },
+  {
+   "n": 4,
+   "d": "P",
+   "t": "Tracing van agents vanuit je eigen app",
+   "a": "OpenTelemetry (verzamelt traces in je Python-code) + Application Insights (slaat ze op en toont ze).",
+   "w": "Foundry|Build > Agents > Traces > Connect (Application Insights koppelen)",
+   "s": "trace agent setup Application Insights OpenTelemetry",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-data",
+    "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup",
+    "https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept"
+   ],
+   "steps": [
+    "@F",
+    "Klik rechtsboven op **Build** en links op **Agents**.",
+    "!Open **Traces** en klik **Connect** om een Application Insights-resource te koppelen.",
+    "Vanaf dan worden runs van agents in Foundry automatisch gevolgd.",
+    "Voor je eigen Python-app installeer je OpenTelemetry:",
+    {
+     "c": "pip install azure-ai-projects opentelemetry-sdk azure-core-tracing-opentelemetry"
+    },
+    "Bekijk de traces in Foundry onder **Traces** of in Application Insights (je hebt de rol **Log Analytics Reader** nodig)."
+   ]
+  },
+  {
+   "n": 5,
+   "d": "G",
+   "t": "Temperature en reasoning effort",
+   "a": "temperature=0 voor stabiele formulering en effort \"high\" voor de beste redenering.",
+   "w": "Code|Parameters in client.messages.create (Claude-model in Foundry)",
+   "s": "Claude models Foundry effort temperature",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/dotnet/api/azure.ai.inference.chatcompletionsoptions.temperature?view=azure-dotnet-preview",
+    "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models?tabs=pay-go",
+    "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-claude?tabs=python"
+   ],
+   "steps": [
+    "@MOD",
+    "!Zet in de aanroep temperature op 0 en effort op high:",
+    {
+     "c": "message = client.messages.create(\n    model=deploymentName,\n    messages=[...],\n    max_tokens=1048,\n    temperature=0,\n    thinking={\"type\": \"adaptive\"},\n    output_config={\"effort\": \"high\"},\n)"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "d": "G",
+   "t": "Bescherming tegen prompt injection (case)",
+   "a": "Prompt Shields: herkent directe (gebruiker) en indirecte (document) injectie. Groundedness detection en RBAC houden geen injectie tegen.",
+   "w": "Foundry|Build > Guardrails > Create Guardrail > risico's user prompt attack en indirect attacks",
+   "s": "Prompt Shields direct indirect attacks guardrails",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry?tabs=python",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "steps": [
+    "@GR",
+    "!Kies bij stap 1 de risico's **User prompt attack** (direct) en **Indirect attacks** / document attacks (via documenten).",
+    "Document attack detection staat standaard **uit**: zet hem zelf aan."
+   ]
+  },
+  {
+   "n": 7,
+   "d": "T",
+   "t": "Translator: NMT of LLM-vertaling",
+   "a": "NMT (snel, goedkoop) voor realtime chat; LLM-vertaling voor marketingteksten met toon en stijl.",
+   "w": "Code|Translator text translation API (preview: LLM-vertaling)",
+   "s": "Translator LLM translation preview NMT",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/preview/overview"
+   ],
+   "steps": [
+    "@AZ",
+    "Klik op **Create a resource**, zoek op **Translator** en maak hem aan.",
+    "Realtime chat: gebruik de standaard tekstvertaling (NMT), snel en goedkoop.",
+    "!Marketingteksten: gebruik de LLM-vertaling (preview) in de Translator text translation API, die let op toon en stijl."
+   ]
+  },
+  {
+   "n": 8,
+   "d": "G",
+   "t": "Prompt Shields: actie en Spotlighting",
+   "a": "Actie block (annotate markeert alleen). Spotlighting codeert documenttekst (base-64) zodat het model die minder vertrouwt dan de systeeminstructies.",
+   "w": "Foundry|Build > Guardrails > control voor document-aanvallen. REST: documents.spotlighting_enabled: true",
+   "s": "Prompt Shields spotlighting document attacks",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "steps": [
+    "@GR",
+    "Kies bij stap 1 het risico voor **document attacks** en zet de actie op **block** (annotate markeert alleen).",
+    "Zet in dezelfde control **Spotlighting** aan.",
+    "In REST ziet dat er zo uit:",
+    {
+     "c": "\"prompt_shield\": {\n  \"user_prompt\": {\"enabled\": true, \"action\": \"annotate\"},\n  \"documents\": {\"enabled\": true, \"action\": \"block\", \"spotlighting_enabled\": true}\n}",
+     "h": "spotlighting_enabled"
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. Actie block (annotate markeert alleen). Spotlighting codeert documenttekst (base-64) zodat het model die minder vertrouwt dan de systeeminstructies."
+   ]
+  },
+  {
+   "n": 9,
+   "d": "V",
+   "t": "Beeldmoderatie met Content Safety",
+   "a": "Moderatie van geüploade afbeeldingen, met per categorie een drempel voor de ernst.",
+   "w": "Code|Content Safety: POST /contentsafety/image:analyze",
+   "s": "Content Safety analyze image harm categories severity",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories"
+   ],
+   "steps": [
+    "@CS",
+    "!Upload een afbeelding en stel per categorie (Hate, Sexual, Violence, Self-harm) een drempel in.",
+    "In code roep je **/contentsafety/image:analyze** aan en blokkeer je boven de drempel."
+   ]
+  },
+  {
+   "n": 10,
+   "d": "E",
+   "t": "Content Understanding: de juiste analyzer",
+   "a": "prebuilt-layout voor tekst en layout-elementen.",
+   "w": "Studio|Content Understanding Studio (contentunderstanding.ai.azure.com) > analyzers",
+   "s": "Content Understanding prebuilt analyzers prebuilt-layout",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+   ],
+   "steps": [
+    "@CU",
+    "!Kies de prebuilt analyzer **prebuilt-layout** voor tekst en layout-elementen."
+   ]
+  },
+  {
+   "n": 11,
+   "d": "E",
+   "t": "AI Search: invoer voor de OCR-skill",
+   "a": "Stel op de indexer imageAction=generateNormalizedImages in; dat vult normalized_images voor de OCR-skill.",
+   "w": "Azure|AI Search > Indexers > indexer > JSON: parameters.configuration.imageAction",
+   "s": "AI Search generateNormalizedImages OCR skill",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-concept-image-scenarios",
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-ocr",
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-document-extraction"
+   ],
+   "steps": [
+    "@SR",
+    "Klik links op **Indexers** en kies je indexer.",
+    "Open de **Indexer definition (JSON)**.",
+    "!Zet onder parameters > configuration de waarde **imageAction** op **generateNormalizedImages** en klik **Save**:",
+    {
+     "c": "\"parameters\": {\n  \"configuration\": {\n    \"dataToExtract\": \"contentAndMetadata\",\n    \"imageAction\": \"generateNormalizedImages\"\n  }\n}"
+    },
+    "De OCR-skill leest dan uit /document/normalized_images/*."
+   ]
+  },
+  {
+   "n": 12,
+   "d": "P",
+   "t": "429-fouten bij quota",
+   "a": "Retry met exponential backoff en jitter.",
+   "w": "Code|Retry-logica in je client. Quota zie je bij je deployment in Foundry",
+   "s": "Azure OpenAI quotas limits best practices 429 retry",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits?tabs=bash%2Ctier1",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota?tabs=python",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits?tabs=bash%2Ctier1#general-best-practices-to-remain-within-rate-limits"
+   ],
+   "steps": [
+    "@F",
+    "Klik rechtsboven op **Build** en links op **Models**, en kies je deployment: hier zie je de quota (tokens per minuut).",
+    "Bouw in je code een retry met exponential backoff en jitter voor 429-fouten:",
+    {
+     "c": "import random, time\nfor poging in range(5):\n    try:\n        return client.responses.create(...)\n    except RateLimitError:\n        time.sleep((2 ** poging) + random.random())",
+     "h": "random.random"
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. Retry met exponential backoff en jitter."
+   ]
+  },
+  {
+   "n": 13,
+   "d": "G",
+   "t": "Responses API zonder API-key",
+   "a": "DefaultAzureCredential() (pakt de managed identity) en responses.create() voor een nieuwe prompt.",
+   "w": "Code|AIProjectClient(credential=DefaultAzureCredential()) > get_openai_client() > responses.create",
+   "s": "Responses API Python Entra ID DefaultAzureCredential",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses?tabs=python",
+    "https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.defaultazurecredential?view=azure-python",
+    "https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code?tabs=python"
+   ],
+   "steps": [
+    "@F",
+    "Kopieer de **project endpoint** van de startpagina van je project.",
+    {
+     "c": "pip install azure-ai-projects azure-identity openai"
+    },
+    "Gebruik DefaultAzureCredential (geen sleutel) en responses.create:",
+    {
+     "c": "from azure.identity import DefaultAzureCredential\nfrom azure.ai.projects import AIProjectClient\n\nproject = AIProjectClient(endpoint=PROJECT_ENDPOINT,\n                          credential=DefaultAzureCredential())\nopenai = project.get_openai_client()\nresponse = openai.responses.create(model=\"gpt-5-mini\", input=\"...\")\nprint(response.output_text)",
+     "h": "DefaultAzureCredential())"
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. DefaultAzureCredential() (pakt de managed identity) en responses.create() voor een nieuwe prompt."
+   ]
+  },
+  {
+   "n": 14,
+   "d": "G",
+   "t": "Model router",
+   "a": "Laat een model router de prompts verdelen over modellen, op basis van hoeveel redenering nodig is.",
+   "w": "Foundry|Discover > Models > model-router > Deploy",
+   "s": "model router deploy Foundry",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"
+   ],
+   "steps": [
+    "@MR",
+    "!**Dit is het antwoord**: Laat een model router de prompts verdelen over modellen, op basis van hoeveel redenering nodig is."
+   ]
+  },
+  {
+   "n": 15,
+   "d": "G",
+   "t": "De juiste agent-tool kiezen",
+   "a": "Bing grounding voor actuele info, File Search voor geüploade bestanden, Code Interpreter voor berekeningen.",
+   "w": "Foundry|Build > Agents > kies agent > Tools",
+   "s": "Foundry agent tool catalog file search code interpreter Bing",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/bing-tools",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/file-search",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter"
+   ],
+   "steps": [
+    "@AG",
+    "Ga in de agent naar **Tools** en klik op toevoegen.",
+    "!Kies **Grounding with Bing Search** voor actuele informatie van internet.",
+    "Kies **File Search** voor geüploade bestanden.",
+    "Kies **Code Interpreter** voor berekeningen en grafieken.",
+    "Test in de playground of de agent de juiste tool gebruikt."
+   ]
+  },
+  {
+   "n": 16,
+   "d": "G",
+   "t": "Workflow of losse agent",
+   "a": "Een workflow: vaste stappen met voorwaarden (alleen een ticket maken als de triage daarom vraagt).",
+   "w": "Foundry|Build > Agents > Create new workflow. Let op: Learn meldt dat de visuele workflow-designer per 1 december 2026 is gestopt",
+   "s": "Foundry agent workflows",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow",
+    "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+   ],
+   "steps": [
+    "@F",
+    "Klik rechtsboven op **Build** en links op **Agents**.",
+    "!Klik **Create new workflow** en kies **Sequential**.",
+    "Voeg met het plusteken stappen toe, zoals **Invoke agent** en een **If/else** met een voorwaarde.",
+    "Klik **Save** (er is geen autosave) en dan **Run Workflow**.",
+    "Let op: volgens Learn stopte de visuele workflow-designer op 1 december 2026."
+   ]
+  },
+  {
+   "n": 17,
+   "d": "G",
+   "t": "Protected material detection tegen injectie?",
+   "a": "Tutorials Dojo geeft 'Ja', maar dat lijkt niet te kloppen: protected material detection zoekt auteursrechtelijk beschermde tekst of code, geen verborgen instructies. Daarvoor zijn Prompt Shields. Op het examen: Nee.",
+   "w": "Foundry|Build > Guardrails > risico's Protected material vs. Prompt Shields",
+   "s": "protected material detection guardrails",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-foundry-portal"
+   ],
+   "steps": [
+    "@GR",
+    "Vergelijk de risico's in stap 1: **Protected material** zoekt naar auteursrechtelijk beschermde tekst of code.",
+    "!Voor verborgen instructies kies je **User prompt attack** / **Indirect attacks** (Prompt Shields)."
+   ]
+  },
+  {
+   "n": 18,
+   "d": "G",
+   "t": "Retrieval plus een agent die acties uitvoert",
+   "a": "Azure AI Search voor retrieval. Tutorials Dojo noemt de Assistants API voor de agent, maar die is volgens Learn uitgefaseerd: de opvolger is de Foundry Agent Service.",
+   "w": "Foundry|Build > Agents (Foundry Agent Service)",
+   "s": "Assistants API retired migrate Foundry Agent Service",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search?tabs=indexing%2Cquickstarts",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/assistants"
+   ],
+   "steps": [
+    "@SR",
+    "@CON",
+    "!Maak de agent onder **Build** > **Agents** (Foundry Agent Service) en voeg de **Azure AI Search**-tool toe.",
+    "Let op: de Assistants API uit het antwoord van Tutorials Dojo is uitgefaseerd."
+   ]
+  },
+  {
+   "n": 19,
+   "d": "G",
+   "t": "OpenAPI-tool stuurt de API-key niet mee",
+   "a": "Koppel de OpenAPI-tool aan een project-connection waarin de key staat, zodat die automatisch wordt meegestuurd.",
+   "w": "Foundry|Manage > Project details > Connected resources > Add connection > API key / Custom keys",
+   "s": "OpenAPI tool agent connection API key",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/openapi?tabs=prompt-agents&pivots=python",
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add?tabs=foundry-portal"
+   ],
+   "steps": [
+    "@CON",
+    "Kies bij het type **Custom keys** of **API key** en vul de sleutel in.",
+    "!Koppel deze connection aan de OpenAPI-tool van je agent; de key wordt dan automatisch meegestuurd."
+   ]
+  },
+  {
+   "n": 20,
+   "d": "P",
+   "t": "Monitoring: beschikbaarheid, 429 en fouten",
+   "a": "Metrics Model Availability Rate + Provisioned Utilization (100% of meer geeft 429); logcategorie Trace.",
+   "w": "Azure|Foundry-resource > Monitoring > Metrics én Diagnostic settings (Audit / RequestResponse / Trace)",
+   "s": "monitor Foundry models metrics diagnostic settings",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/spillover-traffic-management?tabs=portal"
+   ],
+   "steps": [
+    "@MET",
+    "!Provisioned Utilization van 100% of meer = 429-fouten. Model Availability Rate telt alleen fouten van 500 en hoger."
+   ]
+  },
+  {
+   "n": 21,
+   "d": "V",
+   "t": "Alt-tekst voor afbeeldingen",
+   "a": "Een korte alt-tekst laten maken op basis van de beeldinhoud (image captioning).",
+   "w": "Code|Azure Vision Image Analysis 4.0: caption",
+   "s": "Azure Vision alt text image captions",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/use-case-alt-text",
+    "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-describe-images-40"
+   ],
+   "steps": [
+    "@AZ",
+    "Klik op **Create a resource**, zoek op **Computer Vision** (Azure Vision) en maak hem aan.",
+    "!Roep Image Analysis 4.0 aan met de feature **caption**.",
+    "Gebruik de korte beschrijving als alt-tekst bij de afbeelding."
+   ]
+  },
+  {
+   "n": 22,
+   "d": "P",
+   "t": "Welk signaal meet wat",
+   "a": "Bijv. groundedness: worden beweringen gedragen door de bron? Koppel elk probleem aan de juiste evaluator.",
+   "w": "Foundry|Evaluation > Create",
+   "s": "Foundry observability evaluators groundedness",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/concept-model-monitoring-generative-ai-evaluation-metrics?view=azureml-api-2",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/risk-safety-evaluators"
+   ],
+   "steps": [
+    "@EV",
+    "!Kies per probleem de passende evaluator, bijvoorbeeld **Groundedness** voor beweringen die niet in de bron staan."
+   ]
+  },
+  {
+   "n": 23,
+   "d": "G",
+   "t": "Ophalen uit bedrijfsdata (RAG)",
+   "a": "Azure AI Search.",
+   "w": "Foundry|Manage > Project details > Connected resources > Add connection > Foundry IQ",
+   "s": "Azure AI Search retrieval augmented generation",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+    "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq"
+   ],
+   "steps": [
+    "@SR",
+    "@CON",
+    "!Kies bij het type **Foundry IQ** (Azure AI Search).",
+    "Voeg daarna bij je agent de **Azure AI Search**-tool toe die deze connection gebruikt."
+   ]
+  },
+  {
+   "n": 24,
+   "d": "G",
+   "t": "Verborgen instructies in geëxtraheerde tekst",
+   "a": "Prompt Shields voor documenten.",
+   "w": "Foundry|Build > Guardrails > control voor document-aanvallen",
+   "s": "Prompt Shields documents indirect attack",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields?",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-foundry-portal",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection"
+   ],
+   "steps": [
+    "@GR",
+    "!Kies bij stap 1 **Indirect attacks** (document attacks) en zet het controlepunt **User input** en/of **Tool response** aan."
+   ]
+  },
+  {
+   "n": 25,
+   "d": "G",
+   "t": "Helpt een hogere max_tokens?",
+   "a": "Nee. Een langer antwoord maakt het nog niet volledig.",
+   "w": "Concept|-",
+   "s": "RAG evaluators response completeness",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry?tabs=python",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits"
+   ],
+   "steps": [
+    "Geen knop: dit is een conceptvraag.",
+    "!max_tokens bepaalt alleen hoe lang het antwoord mag zijn, niet of het volledig is.",
+    "Wil je volledigheid meten? Zie vraag 26 (Evaluation > Create)."
+   ]
+  },
+  {
+   "n": 26,
+   "d": "G",
+   "t": "Evaluatie op volledigheid en blokkeren",
+   "a": "Ja. Een evaluatiestap die scoort op volledigheid en te lage scores tegenhoudt, voldoet aan de eis.",
+   "w": "Foundry|Evaluation > Create (evaluator: response completeness)",
+   "s": "response completeness evaluator Foundry",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/custom-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-generative-ai-app",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+   ],
+   "steps": [
+    "@EV",
+    "!Kies bij Testing criteria **Response completeness**.",
+    "Blokkeer in je app antwoorden met een te lage score."
+   ]
+  },
+  {
+   "n": 27,
+   "d": "G",
+   "t": "Betere zoekresultaten voor grounding",
+   "a": "Hybride zoeken (keyword + vector) en daarna semantic ranking om opnieuw te rangschikken.",
+   "w": "Azure|AI Search > Settings > Semantic ranker; in de query queryType=semantic",
+   "s": "hybrid search semantic ranking Azure AI Search",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+    "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview"
+   ],
+   "steps": [
+    "@SR",
+    "Klik links onder **Settings** op **Semantic ranker** en kies een plan.",
+    "Stuur in je zoekopdracht zowel tekst als een vector mee en zet semantic aan:",
+    {
+     "c": "{\n  \"search\": \"vraag van de klant\",\n  \"vectorQueries\": [{\"kind\": \"text\", \"text\": \"vraag van de klant\", \"fields\": \"contentVector\"}],\n  \"queryType\": \"semantic\",\n  \"semanticConfiguration\": \"default\"\n}",
+     "h": "queryType"
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. Hybride zoeken (keyword + vector) en daarna semantic ranking om opnieuw te rangschikken."
+   ]
+  },
+  {
+   "n": 28,
+   "d": "G",
+   "t": "Power Fx in een workflow",
+   "a": "Not(IsBlank(Local.DepartmentChoice)) en {Upper(Local.DepartmentChoice)}. Gebruik altijd het voorvoegsel Local.",
+   "w": "Foundry|Workflow > node > velden zoals Condition en Message to send",
+   "s": "Foundry workflow Power Fx Local variable",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/power-platform/power-fx/overview",
+    "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-isblank-isempty",
+    "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-lower-upper-proper"
+   ],
+   "steps": [
+    "@F",
+    "Open de workflow onder **Build** > **Agents**.",
+    "Klik op de node na **Ask a question**.",
+    "!Typ in het veld **Condition**: Not(IsBlank(Local.DepartmentChoice))",
+    "Typ in het veld **Message to send**: {Upper(Local.DepartmentChoice)}",
+    "Let op het voorvoegsel **Local.** Typ in een veld **Local.** of **System.** om variabelen te zien."
+   ]
+  },
+  {
+   "n": 29,
+   "d": "G",
+   "t": "OpenAPI-spec: API-key meesturen",
+   "a": "Een apiKey security scheme in de sectie securitySchemes.",
+   "w": "Code|OpenAPI-spec > components > securitySchemes",
+   "s": "OpenAPI tool securitySchemes apiKey Foundry agent",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/openapi?tabs=prompt-agents&pivots=python",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog"
+   ],
+   "steps": [
+    "Open de OpenAPI-specificatie (JSON) van je API.",
+    "!Voeg onder **components** een **securitySchemes** met type apiKey toe:",
+    {
+     "c": "\"components\": {\n  \"securitySchemes\": {\n    \"apiKeyHeader\": {\"type\": \"apiKey\", \"name\": \"x-api-key\", \"in\": \"header\"}\n  }\n},\n\"security\": [{\"apiKeyHeader\": []}]"
+    },
+    "Maak in Foundry een connection met die key (zie vraag 19) en voeg de OpenAPI-tool toe aan je agent."
+   ]
+  },
+  {
+   "n": 30,
+   "d": "G",
+   "t": "Reflectiestap na generatie",
+   "a": "Ja. Controleren of de verplichte clausules erin staan en zo niet opnieuw genereren, voldoet aan de eis.",
+   "w": "Code|Stap in je eigen app na de generatie",
+   "s": "custom evaluators reflection",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/custom-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluate-generative-ai-app",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+   ],
+   "steps": [
+    "Dit doe je in je eigen code, na de generatie:",
+    "!1) laat het model het antwoord genereren, 2) controleer of de verplichte clausules erin staan, 3) zo niet: genereer opnieuw."
+   ]
+  },
+  {
+   "n": 31,
+   "d": "G",
+   "t": "Prompt shield op documentinvoer",
+   "a": "Ja. Dat vangt verborgen instructies in documenten af.",
+   "w": "Foundry|Build > Guardrails > control voor document-aanvallen",
+   "s": "Prompt Shields document attacks",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-foundry-portal"
+   ],
+   "steps": [
+    "@GR",
+    "!Kies bij stap 1 **Indirect attacks** (document attacks)."
+   ]
+  },
+  {
+   "n": 32,
+   "d": "G",
+   "t": "Agent bij zijn onderwerp houden",
+   "a": "Leg de rol en grenzen van de agent vast in het systeembericht.",
+   "w": "Foundry|Build > Agents > kies agent > Instructions",
+   "s": "system message design Azure OpenAI",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data?tabs=ai-search%2Ccopilot",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/advanced-prompt-engineering",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/system-message?tabs=top-techniques"
+   ],
+   "steps": [
+    "@AG",
+    "!Schrijf bij **Instructions** de rol en de grenzen, bijvoorbeeld: 'Je beantwoordt alleen vragen over Fabrikam-producten. Andere vragen weiger je vriendelijk.'",
+    "Klik **Save** en test in de playground."
+   ]
+  },
+  {
+   "n": 33,
+   "d": "E",
+   "t": "Content Understanding: betrouwbaarheid per veld",
+   "a": "Zet estimateFieldSourceAndConfidence=true in de analyzer-configuratie; lage scores stuur je naar een mens.",
+   "w": "Studio|Content Understanding Studio > analyzer > configuratie (of analyzer-JSON)",
+   "s": "Content Understanding estimateFieldSourceAndConfidence",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/analyzer-improvement",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+   ],
+   "steps": [
+    "@CU",
+    "Open de configuratie van je analyzer (of de analyzer-JSON).",
+    "!Zet **estimateFieldSourceAndConfidence** op **true**.",
+    "Stuur velden met een lage confidence naar een menselijke beoordelaar."
+   ]
+  },
+  {
+   "n": 34,
+   "d": "E",
+   "t": "OCR en layout voor RAG",
+   "a": "Document Intelligence Layout, met de uitvoer als Markdown.",
+   "w": "Code|prebuilt-layout met Markdown-uitvoer",
+   "s": "Document Intelligence RAG layout markdown chunking",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+   ],
+   "steps": [
+    "@DI",
+    "@DIS",
+    "Gebruik de Markdown-uitvoer om je tekst in stukken (chunks) te knippen per kop of sectie, en zet die in Azure AI Search.",
+    "!**Dit is het antwoord**: Document Intelligence Layout, met de uitvoer als Markdown."
+   ]
+  },
+  {
+   "n": 35,
+   "d": "G",
+   "t": "Helpt een hogere temperature?",
+   "a": "Nee. Dat maakt antwoorden alleen willekeuriger.",
+   "w": "Concept|-",
+   "s": "temperature prompt engineering",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering",
+    "https://learn.microsoft.com/en-us/rest/api/microsoft-foundry/azureopenai/evals",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+   ],
+   "steps": [
+    "Geen knop: dit is een conceptvraag.",
+    "!Een hogere temperature maakt antwoorden willekeuriger, niet vollediger."
+   ]
+  },
+  {
+   "n": 36,
+   "d": "E",
+   "t": "Velden extraheren zonder eigen model",
+   "a": "Azure Content Understanding.",
+   "w": "Studio|Content Understanding Studio",
+   "s": "Content Understanding overview field extraction",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+   ],
+   "steps": [
+    "@CU",
+    "!Kies een prebuilt analyzer of maak er een met je eigen velden: er hoeft geen model getraind te worden."
+   ]
+  },
+  {
+   "n": 37,
+   "d": "T",
+   "t": "Custom Speech: project in REST",
+   "a": "De project-property moet verwijzen naar het ID van het custom speech project.",
+   "w": "Code|Speech to text REST: transcriptions create > property project",
+   "s": "custom speech create project REST transcription",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-custom-speech-create-project?tabs=foundry-new&pivots=ai-foundry-portal",
+    "https://learn.microsoft.com/en-us/rest/api/speechtotext/transcriptions/create?view=rest-speechtotext-v3.2-preview.2&tabs=HTTP"
+   ],
+   "steps": [
+    "@AZ",
+    "Open je Speech-resource of ga naar de Foundry-portal > **Fine-tuning** > **AI Service fine-tuning** en zoek het ID van je custom speech project.",
+    "!Zet dat ID in de **project**-property van de aanvraag Speech to text REST > **Transcriptions - Create**."
+   ]
+  },
+  {
+   "n": 38,
+   "d": "G",
+   "t": "LLM of SLM",
+   "a": "LLM: nodig voor complexe vragen en uitgebreide uitleg.",
+   "w": "Foundry|Discover > Models",
+   "s": "Foundry models overview LLM",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog",
+    "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+   ],
+   "steps": [
+    "@MOD",
+    "!Kies een groot taalmodel (LLM), bijvoorbeeld uit de GPT-familie: nodig voor complexe redeneringen en uitgebreide uitleg."
+   ]
+  },
+  {
+   "n": 39,
+   "d": "G",
+   "t": "Snel en goedkoop model",
+   "a": "Een small language model (SLM), zoals Phi-4.",
+   "w": "Foundry|Discover > Models > Phi",
+   "s": "Phi small language model Foundry",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/models-inference-examples",
+    "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners"
+   ],
+   "steps": [
+    "@MOD",
+    "!Zoek op **Phi** en deploy bijvoorbeeld **Phi-4**: een small language model dat snel en goedkoop is."
+   ]
+  },
+  {
+   "n": 40,
+   "d": "G",
+   "t": "Agentic retrieval",
+   "a": "Agentic RAG: het model plant subvragen en AI Search voert ze parallel uit.",
+   "w": "Azure|AI Search > knowledge bases / agentic retrieval (Foundry IQ)",
+   "s": "agentic retrieval Azure AI Search",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview?tabs=quickstarts",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation",
+    "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview?tabs=videos",
+    "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-create-pipeline"
+   ],
+   "steps": [
+    "@SR",
+    "!Maak in AI Search een **knowledge base** voor agentic retrieval (in Foundry heet dit **Foundry IQ**).",
+    "Koppel die aan je agent: het model splitst de vraag in subvragen die parallel worden uitgevoerd."
+   ]
+  },
+  {
+   "n": 41,
+   "d": "G",
+   "t": "Agent dwingen de MCP-tool te gebruiken",
+   "a": "tool_choice={\"type\": \"mcp\"}.",
+   "w": "Code|Run-aanroep: parameter tool_choice",
+   "s": "tool_choice MCP Foundry agent",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/how-to/tools-classic/overview",
+    "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-create-pipeline"
+   ],
+   "steps": [
+    "!Voeg in de code van je run de parameter **tool_choice** toe:",
+    {
+     "c": "run = project_client.agents.runs.create(\n    thread_id=thread.id,\n    agent_id=agent.id,\n    tool_choice={\"type\": \"mcp\"},\n)"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "d": "G",
+   "t": "Agent dwingen een tool te gebruiken",
+   "a": "\"tool_choice\": \"required\". Met auto beslist het model, met none gebruikt het geen tools.",
+   "w": "Code|Run-payload: tool_choice",
+   "s": "tool_choice required Foundry agent tool best practice",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/how-to/tools-classic/overview",
+    "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-create-pipeline"
+   ],
+   "steps": [
+    "!Zet in de run-payload **tool_choice** op **required**:",
+    {
+     "c": "run_payload = {\n  \"assistant_id\": agent_id,\n  \"tool_choice\": \"required\",\n  \"metadata\": {\"scenario\": \"customer-support-service-requests\"}\n}"
+    },
+    "auto = het model beslist, none = geen tools, required = minstens één tool."
+   ]
+  },
+  {
+   "n": 43,
+   "d": "G",
+   "t": "Kwaliteit van RAG-antwoorden meten",
+   "a": "Een RAG-evaluator (relevance, groundedness, completeness).",
+   "w": "Foundry|Evaluation > Create",
+   "s": "RAG evaluators Foundry",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/risk-safety-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/built-in-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators"
+   ],
+   "steps": [
+    "@EV",
+    "!Kies bij Testing criteria de RAG-evaluators: **Relevance**, **Groundedness** en **Response completeness**."
+   ]
+  },
+  {
+   "n": 44,
+   "d": "G",
+   "t": "Altijd eerst ophalen + veilige auth",
+   "a": "tool_choice: required, en de tool laten inloggen met een eigen agent-identity.",
+   "w": "Code|tool_choice + agent identity (Entra)",
+   "s": "agent identity Foundry tool authentication",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/agent-applications",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice"
+   ],
+   "steps": [
+    "!Zet in de code **tool_choice** op **required**, zodat het ophalen altijd gebeurt.",
+    "Laat de tool inloggen met een eigen **agent identity** (Microsoft Entra) in plaats van een gedeelde sleutel.",
+    "Geef die identity met **Access control (IAM)** alleen de rol die nodig is (zie vraag 46 voor de stappen)."
+   ]
+  },
+  {
+   "n": 45,
+   "d": "V",
+   "t": "Deel van een afbeelding bewerken",
+   "a": "De Image Edit API met de originele afbeelding en een PNG-masker, waarbij transparante pixels aangeven wat mag veranderen.",
+   "w": "Code|images.edit (image + mask)",
+   "s": "image edit mask gpt-image Azure OpenAI",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e?tabs=command-line%2Ckeyless%2Ctypescript-keyless&pivots=programming-language-studio",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e?tabs=command-line%2Ckeyless%2Ctypescript-keyless&pivots=programming-language-studio#quickstart",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/image-generation?tabs=prompt-agents&pivots=python"
+   ],
+   "steps": [
+    "@MOD",
+    "Maak een PNG-masker: transparante pixels zijn het deel dat mag veranderen.",
+    "Roep de Image Edit API aan met de afbeelding én het masker:",
+    {
+     "c": "result = client.images.edit(\n    model=\"gpt-image-1\",\n    image=open(\"product.png\", \"rb\"),\n    mask=open(\"masker.png\", \"rb\"),\n    prompt=\"vervang de achtergrond door een studio\",\n)",
+     "h": "mask="
+    },
+    "!**Hier vul je het antwoord in**: de gemarkeerde regel hierboven. De Image Edit API met de originele afbeelding en een PNG-masker, waarbij transparante pixels aangeven wat mag veranderen."
+   ]
+  },
+  {
+   "n": 46,
+   "d": "P",
+   "t": "RBAC: alleen inferentie",
+   "a": "Cognitive Services OpenAI User.",
+   "w": "Azure|Resource > Access control (IAM) > Add role assignment",
+   "s": "Cognitive Services OpenAI User role RBAC",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle?tabs=python",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/role-based-access-control"
+   ],
+   "steps": [
+    "@IAM",
+    "!Kies de rol **Cognitive Services OpenAI User**: alleen inferentie, niets beheren."
+   ]
+  },
+  {
+   "n": 47,
+   "d": "E",
+   "t": "Chunks met structuur en paginanummer",
+   "a": "Documenten opnieuw inlezen met advanced data parsing aan (Document Layout-skill).",
+   "w": "Azure|AI Search > Import data (wizard) > Document Layout-skill",
+   "s": "Document Intelligence layout skill AI Search semantic chunking",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/search-how-to-semantic-chunking",
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-document-intelligence-layout",
+    "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/retrieval-augmented-generation?view=doc-intel-4.0.0"
+   ],
+   "steps": [
+    "@SR",
+    "Klik bovenaan op **Import data** en kies je databron.",
+    "!Zet bij het verwerken van documenten **advanced data parsing** aan (de Document Layout-skill).",
+    "Zet chunking per sectie aan en lees de documenten opnieuw in, zodat elk stuk een paginanummer krijgt."
+   ]
+  },
+  {
+   "n": 48,
+   "d": "G",
+   "t": "Zoeken in PDF's (case)",
+   "a": "Azure AI Search.",
+   "w": "Foundry|Manage > Connected resources > Foundry IQ",
+   "s": "Azure AI Search Foundry agent tool",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search?tabs=indexing%2Cquickstarts",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search?tabs=prompt-agents%2Ckeys%2Cportal&pivots=python",
+    "https://learn.microsoft.com/en-us/azure/search/vector-search-overview?"
+   ],
+   "steps": [
+    "@SR",
+    "!Laad de PDF's in met **Import and vectorize data** en koppel de index aan je agent (zie vraag 64)."
+   ]
+  },
+  {
+   "n": 49,
+   "d": "G",
+   "t": "Zijn antwoorden onderbouwd door de bronnen?",
+   "a": "Groundedness-metrics.",
+   "w": "Foundry|Evaluation > Create > groundedness",
+   "s": "groundedness evaluator",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/built-in-evaluators",
+    "https://learn.microsoft.com/en-us/python/api/azure-ai-evaluation/azure.ai.evaluation?view=azure-python"
+   ],
+   "steps": [
+    "@EV",
+    "!Kies bij Testing criteria **Groundedness**."
+   ]
+  },
+  {
+   "n": 50,
+   "d": "G",
+   "t": "Na generatie, voor het eindantwoord",
+   "a": "Opnieuw genereren als het antwoord niet aan de evaluatiecriteria voldoet.",
+   "w": "Code|Stap in je eigen app",
+   "s": "response completeness evaluator azure-ai-evaluation",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/built-in-evaluators",
+    "https://learn.microsoft.com/en-us/python/api/azure-ai-evaluation/azure.ai.evaluation.responsecompletenessevaluator"
+   ],
+   "steps": [
+    "Dit doe je in je eigen code, na de generatie:",
+    "!1) evalueer het antwoord (bijvoorbeeld response completeness), 2) is de score te laag? genereer opnieuw, 3) geef pas daarna het antwoord terug.",
+    {
+     "c": "from azure.ai.evaluation import ResponseCompletenessEvaluator"
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "d": "P",
+   "t": "AI Search zonder API-keys",
+   "a": "Voeg een AI Search-connection toe aan het project met Entra ID-authenticatie en laat de apps die connection gebruiken.",
+   "w": "Foundry|Manage > Project details > Connected resources > Add connection > Foundry IQ > Authentication: Microsoft Entra ID",
+   "s": "connections add Foundry AI Search Entra ID keyless",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add?tabs=foundry-portal",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search?tabs=prompt-agents%2Ckeys%2Cportal&pivots=python"
+   ],
+   "steps": [
+    "@SR",
+    "Klik links onder **Settings** op **Keys** en kies **Role-based access control** (of Both).",
+    "@CON",
+    "!Kies bij het type **Foundry IQ** en bij **Authentication** **Microsoft Entra ID**.",
+    "Geef de Foundry-identity in de search service via **Access control (IAM)** de rollen **Search Index Data Reader** of **Contributor** en **Search Service Contributor**."
+   ]
+  },
+  {
+   "n": 52,
+   "d": "V",
+   "t": "Product moet herkenbaar blijven",
+   "a": "Gebruik high input fidelity in de beeldaanvraag.",
+   "w": "Code|input_fidelity=\"high\"",
+   "s": "gpt-image input fidelity high",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/whats-new"
+   ],
+   "steps": [
+    "@MOD",
+    "!Zet in de beeldaanvraag **input_fidelity** op **high**:",
+    {
+     "c": "result = client.images.edit(\n    model=\"gpt-image-1\",\n    image=open(\"product.png\", \"rb\"),\n    prompt=\"...\",\n    input_fidelity=\"high\",\n)"
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "d": "G",
+   "t": "Eén AI Search voor alle agents",
+   "a": "Maak één connection op projectniveau en verwijs daar vanuit elke agent naar.",
+   "w": "Foundry|Manage > Project details > Connected resources > Add connection",
+   "s": "Foundry project connection AI Search agents",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/connections-add?tabs=foundry-portal",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search?tabs=prompt-agents%2Ckeys%2Cportal&pivots=python"
+   ],
+   "steps": [
+    "@CON",
+    "Kies bij het type **Foundry IQ** (Azure AI Search).",
+    "!Gebruik in elke agent dezelfde connection: je definieert de toegang één keer."
+   ]
+  },
+  {
+   "n": 54,
+   "d": "T",
+   "t": "Transcriptie binnen seconden",
+   "a": "Realtime speech to text (batch is voor achteraf).",
+   "w": "Code|Speech SDK: realtime recognition",
+   "s": "real-time speech to text",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/batch-transcription",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text"
+   ],
+   "steps": [
+    "@AZ",
+    "Klik op **Create a resource**, zoek op **Speech** en maak hem aan.",
+    "!Gebruik in de Speech SDK realtime herkenning (continuous recognition) op de audiostream; batch transcription is alleen voor opnames achteraf."
+   ]
+  },
+  {
+   "n": 55,
+   "d": "P",
+   "t": "Kosten stijgen: waar komt het door?",
+   "a": "Token usage (invoer, uitvoer, tools).",
+   "w": "Foundry|Build > Agents > kies agent > Monitor",
+   "s": "agent monitoring dashboard token usage",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/manage-costs"
+   ],
+   "steps": [
+    "@AG",
+    "!Open het tabblad **Monitor** en bekijk **token usage** (invoer, uitvoer en tools).",
+    "Instellingen zitten achter het tandwiel (**Monitor settings**). Er moet een Application Insights-resource gekoppeld zijn."
+   ]
+  },
+  {
+   "n": 56,
+   "d": "E",
+   "t": "Markdown uit documenten voor agents",
+   "a": "Eerst een Content Understanding-analyzer instellen.",
+   "w": "Studio|Content Understanding Studio > analyzer",
+   "s": "Content Understanding markdown document analyzer",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/markdown",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+   ],
+   "steps": [
+    "@CU",
+    "!Stel eerst een analyzer in die documenten omzet naar Markdown; agents kunnen die uitvoer daarna gebruiken."
+   ]
+  },
+  {
+   "n": 57,
+   "d": "V",
+   "t": "Helpt beeldmoderatie tegen verborgen instructies?",
+   "a": "Nee. Moderatie zoekt schadelijke inhoud, geen injectie. Daarvoor zijn Prompt Shields.",
+   "w": "Concept|-",
+   "s": "Content Safety image moderation",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image?tabs=visual-studio%2Clinux&pivots=programming-language-rest"
+   ],
+   "steps": [
+    "Geen knop: dit is een conceptvraag.",
+    "!Beeldmoderatie zoekt schadelijke beelden, geen verborgen instructies. Daarvoor zijn Prompt Shields (zie vraag 24)."
+   ]
+  },
+  {
+   "n": 58,
+   "d": "E",
+   "t": "Skills voor chunks en vectoren",
+   "a": "Text Split + Azure OpenAI Embedding.",
+   "w": "Azure|AI Search > Import and vectorize data (wizard) of Skillsets",
+   "s": "integrated vectorization text split embedding skill",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization",
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-azure-openai-embedding",
+    "https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-textsplit"
+   ],
+   "steps": [
+    "@SR",
+    "Klik bovenaan op **Import and vectorize data**.",
+    "Kies je opslag met de PDF's.",
+    "!De wizard voegt de skills **Text Split** (chunks) en **Azure OpenAI Embedding** (vectoren) toe. Kies je embedding-model.",
+    "Klik **Create**. Je ziet de skills daarna links onder **Skillsets**."
+   ]
+  },
+  {
+   "n": 59,
+   "d": "T",
+   "t": "Spraakagent met turn detection",
+   "a": "Realtime speech to text voor de stem van de gebruiker en text to speech voor de agent (Voice Live).",
+   "w": "Code|Voice Live API: turn detection-instellingen",
+   "s": "Voice Live turn detection",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to"
+   ],
+   "steps": [
+    "@AZ",
+    "Maak een Speech- of Foundry-resource aan.",
+    "Gebruik de **Voice Live API**: realtime speech to text voor de gebruiker en text to speech voor de agent.",
+    "!Stel in de sessie **turn detection** in, zodat de agent weet wanneer de gebruiker begint, pauzeert, onderbreekt of klaar is."
+   ]
+  },
+  {
+   "n": 60,
+   "d": "T",
+   "t": "Gemengde talen vertalen",
+   "a": "Splits het transcript eerst in stukken met één taal per stuk.",
+   "w": "Code|Voorbewerking vóór Translator",
+   "s": "Translator known issues mixed language",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/reference/foundry-known-issues",
+    "https://learn.microsoft.com/en-us/azure/ai-services/translator/reference/known-issues"
+   ],
+   "steps": [
+    "!Splits het transcript in je code eerst in stukken met één taal per stuk.",
+    "Stuur elk stuk apart naar Translator, eventueel met de brontaal erbij."
+   ]
+  },
+  {
+   "n": 61,
+   "d": "T",
+   "t": "Medische termen in een spraakagent",
+   "a": "Spraak als modaliteit, met herkenning die is aangepast op het domein (custom speech).",
+   "w": "Code|Voice Live met custom speech",
+   "s": "Voice Live custom speech",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/custom-speech-overview"
+   ],
+   "steps": [
+    "@SP",
+    "!Train een custom speech model met de namen van artsen en medicijnen.",
+    "Gebruik dat model in je Voice Live-sessie als spraakherkenning."
+   ]
+  },
+  {
+   "n": 62,
+   "d": "G",
+   "t": "Guardrail met beelden via een blob-URL",
+   "a": "Alle vier controlepunten met de actie block. Content Safety krijgt een system-assigned managed identity met Storage Blob Data Contributor (Reader is niet geldig).",
+   "w": "Foundry+Azure|Build > Guardrails > Create Guardrail · Azure: Content Safety > Identity > System assigned: On · Storage > Access control (IAM)",
+   "s": "guardrails intervention points tool call tool response",
+   "fout": true,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-image?tabs=visual-studio%2Clinux&pivots=programming-language-rest",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+   ],
+   "steps": [
+    "@GR",
+    "!Zet bij stap 1 alle vier controlepunten aan en kies de actie **block**.",
+    "@AZ",
+    "Open je **Content Safety**-resource.",
+    "Klik links op **Identity**, zet **System assigned** op **On** en klik **Save**.",
+    "Open je storage account > **Access control (IAM)** > **Add** > **Add role assignment**.",
+    "Kies **Storage Blob Data Contributor** (Reader werkt niet), kies bij Members **Managed identity** en selecteer de Content Safety-resource.",
+    "Klik **Review + assign**."
+   ]
+  },
+  {
+   "n": 63,
+   "d": "G",
+   "t": "Prompt shield alleen op gebruikersprompts",
+   "a": "Nee. De aanval komt via het document, dus je moet ook documentaanvallen controleren.",
+   "w": "Foundry|Build > Guardrails",
+   "s": "Prompt Shields user prompt attacks",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-prompt-shields",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/quickstart-jailbreak?pivots=programming-language-foundry-portal"
+   ],
+   "steps": [
+    "@GR",
+    "!Kies naast **User prompt attack** ook **Indirect attacks**: de aanval komt via het document."
+   ]
+  },
+  {
+   "n": 64,
+   "d": "G",
+   "t": "AI Search koppelen aan een agent, met citaties",
+   "a": "Maak een project-connection naar AI Search en voeg aan de agent de Azure AI Search-tool toe.",
+   "w": "Foundry|Manage > Connected resources > Foundry IQ, daarna de tool bij de agent",
+   "s": "Azure AI Search tool Foundry agent citations",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search?tabs=keys%2Cportal&pivots=python",
+    "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-create-pipeline",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect?tabs=foundry%2Cpython"
+   ],
+   "steps": [
+    "@SR",
+    "@CON",
+    "Kies bij het type **Foundry IQ** (Azure AI Search).",
+    "!Open je agent onder **Build** > **Agents** en voeg de **Azure AI Search**-tool toe met die connection en je index.",
+    "Test in de playground: de antwoorden krijgen bronvermeldingen (citations)."
+   ]
+  },
+  {
+   "n": 65,
+   "d": "E",
+   "t": "Diagrammen, tabellen en structuur (case)",
+   "a": "Azure Content Understanding.",
+   "w": "Studio|Content Understanding Studio",
+   "s": "Content Understanding document overview",
+   "fout": false,
+   "refs": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
+    "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+   ],
+   "steps": [
+    "@CU",
+    "!Kies een document-analyzer die tekst, tabellen, figuren en structuur herkent."
+   ]
+  }
+ ]
+}
