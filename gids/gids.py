@@ -33,7 +33,14 @@ DENY = re.compile(r"\b(create|deploy|save|submit|delete|assign|run analysis|run 
 SAFE = {"create a resource", "create guardrail", "deploy models"}
 CLICK_VERBS = ("klik", "kies", "open", "ga ")
 # Het Foundry-project dat de gids altijd kiest (deel van de naam, hoofdletters maken niet uit).
-PROJECT = os.environ.get("GIDS_PROJECT", "nick")
+# Eigen instellingen staan in instellingen.json naast dit bestand (niet op GitHub):
+# {"account": "jij@voorbeeld.com", "project": "nick"}
+try:
+    _CFG = json.loads((Path(__file__).with_name("instellingen.json")).read_text(encoding="utf-8"))
+except Exception:
+    _CFG = {}
+PROJECT = os.environ.get("GIDS_PROJECT") or _CFG.get("project") or "nick"
+ACCOUNT = (os.environ.get("GIDS_ACCOUNT") or _CFG.get("account") or "").strip()
 
 cmds: "queue.Queue[tuple]" = queue.Queue()
 status = {"paused": False, "n": None, "title": "", "k": 0, "N": 0, "text": "Kies links een vraag.",
@@ -241,6 +248,28 @@ class Guide:
                 if btn.count() and btn.first.is_visible() and p.get_by_text(re.compile("Stay signed in|Aangemeld blijven", re.I)).count():
                     btn.first.click(timeout=4000)
                     return
+            if ACCOUNT:
+                # 1) accountkeuze: klik de tegel met jouw e-mailadres
+                tile = p.get_by_text(ACCOUNT, exact=False)
+                if tile.count() and tile.first.is_visible():
+                    tile.first.click(timeout=4000)
+                    return
+                # 2) leeg e-mailveld: alleen het e-mailadres invullen en op Next klikken (nooit een wachtwoord)
+                box = p.locator("input[type=email]:visible, input[name=loginfmt]:visible")
+                if box.count() and not box.first.input_value():
+                    box.first.fill(ACCOUNT)
+                    nxt = p.get_by_role("button", name=re.compile("^(Next|Volgende)$", re.I))
+                    if nxt.count() and nxt.first.is_visible():
+                        nxt.first.click(timeout=4000)
+                    else:
+                        box.first.press("Enter")
+                    return
+                # 3) ander account in beeld: kies 'Use another account'
+                other = p.get_by_text(re.compile(r"Use another account|Ander account gebruiken", re.I))
+                if other.count() and other.first.is_visible():
+                    other.first.click(timeout=4000)
+                    return
+                return
             tile = p.get_by_text(re.compile(r"Connected to Windows|Verbonden met Windows", re.I))
             if tile.count() and tile.first.is_visible():
                 tile.first.click(timeout=4000)
