@@ -2,7 +2,7 @@
  "B": {
   "F": [
    "Ga naar https://ai.azure.com en log in.",
-   "Zet bovenaan de schakelaar **New Foundry** aan.",
+   "Zet rechtsboven de schakelaar **New Foundry** uit: dan zie je de oude (classic) Foundry.",
    "Kies je project."
   ],
   "AZ": [
@@ -10,45 +10,45 @@
   ],
   "GR": [
    "@F",
-   "Klik rechtsboven op **Build** en links op **Guardrails**.",
-   "Klik rechtsboven op **Create Guardrail**.",
-   "Stap 1 **Add controls**: kies het risico, de controlepunten (**User input**, **Tool call**, **Tool response**, **Output**) en de actie. Klik **Add control**.",
-   "Stap 2: klik **Add agents** of **Add models** en kies wat beschermd moet worden.",
-   "Stap 3 **Review**: geef een naam en klik **Create**.",
-   "Testen: kies de guardrail in de lijst en klik **Try in Playground**."
+   "Klik links onder **Protect and govern** op **Guardrails + controls**.",
+   "Open het tabblad **Content filters** en klik op **Create content filter**.",
+   "**Input filter**: zet bij **Prompt shields for jailbreak attacks** en **Prompt shields for indirect attacks** de actie op **Annotate only** of **Annotate and block**.",
+   "**Output filter**: kies de filters voor de uitvoer (zoals **Protected material**).",
+   "**Deployment**: kies op welke deployments het filter komt. Bij **Review** klik je **Create filter**.",
+   "Testen zonder code: klik op het tabblad **Try it out** en kies **Prompt shields**."
   ],
   "CON": [
    "@F",
-   "Klik rechtsboven op **Manage** en links op **Project details**.",
-   "Open het tabblad **Connected resources** en klik **Add connection**.",
-   "Kies het type: **Foundry IQ** voor Azure AI Search, of **API key** / **Custom keys** voor een eigen API.",
+   "Klik links onderaan op **Management center**.",
+   "Klik onder je project op **Connected resources** en dan op **New connection**.",
+   "Kies het type, bijvoorbeeld **Azure AI Search** of **Custom keys** voor een eigen API.",
    "Kies bij **Authentication** het type (zonder sleutels: **Microsoft Entra ID**) en klik **Add connection**."
   ],
   "EV": [
    "@F",
-   "Klik links op **Evaluation** en dan op **Create**.",
-   "Kies wat je test: **Agent**, **Model**, **Dataset** of **Traces**.",
+   "Klik links onder **Protect and govern** op **Evaluation**.",
+   "Klik op **Create a new evaluation** en kies wat je test: een **Model**, een **Agent** of een **Dataset**.",
    "Kies je testdata en koppel de velden (field mapping).",
-   "Kies bij **Testing criteria** de evaluators, bijvoorbeeld **Groundedness**, **Relevance** of **Response completeness**.",
-   "Geef een naam en klik **Submit**. De uitkomst zie je links onder **Evaluation**."
+   "Kies de evaluators, bijvoorbeeld **Groundedness**, **Relevance** of **Coherence**.",
+   "Geef een naam en klik **Submit**. De uitkomst zie je onder **Evaluation**."
   ],
   "AG": [
    "@F",
-   "Klik rechtsboven op **Build** en links op **Agents**.",
+   "Klik links onder **Build and customize** op **Agents**.",
    "Kies je agent."
   ],
   "MR": [
    "@F",
-   "Klik rechtsboven op **Discover** en links op **Models**.",
-   "Zoek **model-router** en klik **Deploy**.",
-   "Kies **Default settings** en klik **Deploy**.",
-   "De deployment staat daarna onder **Build** > **Models**. Op het tabblad **Monitor** zie je welk model elke vraag kreeg."
+   "Klik links op **Model catalog**.",
+   "Zoek **model-router** en open het model.",
+   "Klik op **Use this model** en daarna op **Deploy**.",
+   "De deployment staat daarna links onder **My assets** > **Models + endpoints**. Daar zie je ook welk model elke vraag kreeg."
   ],
   "MOD": [
    "@F",
-   "Klik rechtsboven op **Discover** en links op **Models**.",
-   "Zoek het model en klik **Deploy**.",
-   "De deployment staat daarna onder **Build** > **Models**; daar test je hem in de playground."
+   "Klik links op **Model catalog**.",
+   "Zoek het model, open het en klik **Use this model**.",
+   "De deployment staat daarna links onder **My assets** > **Models + endpoints**; met **Open in playground** test je hem."
   ],
   "IAM": [
    "@AZ",
@@ -96,7 +96,7 @@
   ],
   "SP": [
    "@F",
-   "Klik links op **Fine-tuning** en kies **AI Service fine-tuning**.",
+   "Klik links onder **Build and customize** op **Fine-tuning** en open het tabblad **AI Service fine-tuning**.",
    "Klik in de kolom **Model name** op je custom speech model."
   ],
   "MET": [
@@ -211,7 +211,7 @@
    ],
    "steps": [
     "@F",
-    "Klik rechtsboven op **Build** en links op **Agents**.",
+    "Klik links onder **Build and customize** op **Agents**.",
     "!Open **Traces** en klik **Connect** om een Application Insights-resource te koppelen.",
     "Vanaf dan worden runs van agents in Foundry automatisch gevolgd.",
     "Voor je eigen Python-app installeer je OpenTelemetry:",
@@ -378,7 +378,7 @@
    ],
    "steps": [
     "@F",
-    "Klik rechtsboven op **Build** en links op **Models**, en kies je deployment: hier zie je de quota (tokens per minuut).",
+    "Klik links onder **My assets** op **Models + endpoints** en kies je deployment: hier zie je de rate limit (tokens per minuut).",
     "Bouw in je code een retry met exponential backoff en jitter voor 429-fouten:",
     {
      "c": "import random, time\nfor poging in range(5):\n    try:\n        return client.responses.create(...)\n    except RateLimitError:\n        time.sleep((2 ** poging) + random.random())",
@@ -469,7 +469,7 @@
    ],
    "steps": [
     "@F",
-    "Klik rechtsboven op **Build** en links op **Agents**.",
+    "Klik links onder **Build and customize** op **Agents**.",
     "!Klik **Create new workflow** en kies **Sequential**.",
     "Voeg met het plusteken stappen toe, zoals **Invoke agent** en een **If/else** met een voorwaarde.",
     "Klik **Save** (er is geen autosave) en dan **Run Workflow**.",
@@ -509,7 +509,7 @@
    "steps": [
     "@SR",
     "@CON",
-    "!Maak de agent onder **Build** > **Agents** (Foundry Agent Service) en voeg de **Azure AI Search**-tool toe.",
+    "!Maak de agent onder **Agents** (Foundry Agent Service) en voeg bij **Knowledge** de **Azure AI Search**-tool toe.",
     "Let op: de Assistants API uit het antwoord van Tutorials Dojo is uitgefaseerd."
    ]
   },
@@ -700,7 +700,7 @@
    ],
    "steps": [
     "@F",
-    "Open de workflow onder **Build** > **Agents**.",
+    "Workflows bestaan alleen in de nieuwe Foundry: zet daarvoor de schakelaar **New Foundry** weer aan en open de workflow onder Build > Agents.",
     "Klik op de node na **Ask a question**.",
     "!Typ in het veld **Condition**: Not(IsBlank(Local.DepartmentChoice))",
     "Typ in het veld **Message to send**: {Upper(Local.DepartmentChoice)}",
@@ -1216,7 +1216,7 @@
    ],
    "steps": [
     "@AG",
-    "!Open het tabblad **Monitor** en bekijk **token usage** (invoer, uitvoer en tools).",
+    "!Klik links onder **Observe and optimize** op **Monitoring** en bekijk het tabblad **Resource usage** (tokens in en uit).",
     "Instellingen zitten achter het tandwiel (**Monitor settings**). Er moet een Application Insights-resource gekoppeld zijn."
    ]
   },
@@ -1390,7 +1390,7 @@
     "@SR",
     "@CON",
     "Kies bij het type **Foundry IQ** (Azure AI Search).",
-    "!Open je agent onder **Build** > **Agents** en voeg de **Azure AI Search**-tool toe met die connection en je index.",
+    "!Open je agent onder **Agents** en voeg bij **Knowledge** de **Azure AI Search**-tool toe met die connection en je index.",
     "Test in de playground: de antwoorden krijgen bronvermeldingen (citations)."
    ]
   },

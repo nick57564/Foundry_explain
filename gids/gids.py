@@ -419,8 +419,9 @@ class Guide:
             found, note, skip = [], "", None
             if act == "toggle":
                 sw = self.find_switch("New Foundry")
-                if sw is None or self.is_on(sw):
-                    skip = "**New Foundry** staat al aan."
+                want_on = " aan" in st["text"]
+                if sw is None or self.is_on(sw) == want_on:
+                    skip = "**New Foundry** staat al " + ("aan." if want_on else "uit: je zit in de oude Foundry.")
                 else:
                     found.append(("New Foundry", sw))
             elif act == "project":
